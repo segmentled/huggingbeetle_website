@@ -17,16 +17,29 @@ with sync_playwright() as api:
             assert page.evaluate('[...document.images].every(i=>i.naturalWidth>0)')
             if width in [1280,390] and path.name=='index.html':
                 page.screenshot(path=f'preview/{path.parent.name}-{width}.png',full_page=True)
-            if path.name == 'contact.html':
+            if path.name in ('contact.html', 'privacy.html'):
                 email = 'support@huggingbeetle.com'
                 contact = page.get_by_role('link', name=email, exact=True)
                 assert contact.get_attribute('href') == 'mailto:' + email
                 contact.click(trial=True)
                 assert 'TODO' not in page.locator('main').inner_text()
+            if path.name == 'privacy.html':
+                ko = path.parent.name == 'ko'
+                policy = page.locator('.policy').inner_text()
+                terms = (['시행 전', '사업자등록 후 확정 예정', '공개 시 확정 예정', '문의 처리 완료 후 최대 1년']
+                         if ko else ['Not in effect', 'Pending business registration', 'To be set at publication',
+                                     'up to one year after we resolve it'])
+                for phrase in terms + ['AES-256-GCM', 'Google Drive', 'ImprovMX', 'Gmail']:
+                    assert phrase in policy, (path, phrase)
+                assert page.locator('meta[name="robots"]').get_attribute('content') == 'noindex'
+            if path.name == 'apps.html':
+                page.locator('article a').click()
+                assert page.url == url.replace('apps.html', 'privacy.html')
+                page.go_back()
             if width==1280:
                 for link in page.locator('a,link[rel=icon]').evaluate_all('els=>els.map(e=>e.href)'):
                     if link.startswith('mailto:'):
-                        assert path.name == 'contact.html' and link == 'mailto:' + email
+                        assert path.name in ('contact.html', 'privacy.html') and link == 'mailto:' + email
                     else:
                         assert page.request.get(link).ok,link
             page.locator('.langs a:not([aria-current])').click()

@@ -7,7 +7,14 @@ Static English and Korean website for huggingbeetle.com. Use Node.js 24 and npm.
 3. With Python Playwright and /usr/bin/chromium available, run `python3 check.py` in a second terminal. Screenshots go to preview/.
 
 Edit the apps list in build.mjs for new app cards. Keep artwork in assets/.
-Before release, verify the privacy draft against the Android release, replace TODOs in both languages, confirm support details and review noindex.
+
+## Privacy review before publication
+
+- Set `operatorName` in `privacy.mjs` to the verified legal name after registration. Set `effectiveDate` at publication. Both languages use these fields.
+- Check ImprovMX and Gmail agreements, actual processing locations, log and backup retention, deletion schedules and roles. Determine whether processing on behalf of the operator or international transfers require disclosures, a legal basis or consent. Document applicable recipients, countries, data, timing, method, purpose, retention and refusal procedures in both languages.
+- Verify deletion of support data within one year of resolution and document any statutory exceptions, applicable processing grounds and privacy contact requirements.
+- Compare the Android release permissions, SDKs, network behavior and Play Data safety answers with the policy. Verify access from the app and the public policy URLs.
+- Keep the draft labels and noindex until review is complete. Update both language versions, metadata, app links and draft checks together at approval.
 
 ## GitHub Pages
 

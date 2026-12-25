@@ -1,3 +1,4 @@
+import {privacyPage} from './privacy.mjs'
 import {cpSync, mkdirSync, writeFileSync} from 'node:fs'
 
 const font = 'node_modules/@fontsource-variable/manrope/'
@@ -56,24 +57,7 @@ for(const lang of ['en','ko']){
     `<section class="inner"><h1>${t('Our apps','앱 소개')}</h1>${cards(true)}</section>`,
     `<section class="inner hero"><div><h1>${names[3]}</h1><h2>${t('Support email','고객지원 이메일')}</h2>
     <p><a href="mailto:support@huggingbeetle.com" style="display:inline-flex;text-decoration:underline">support@huggingbeetle.com</a></p></div>${art}</section>`,
-    `<section class="inner policy"><span class="status">${t('Draft · Under review','검토 중인 초안')}</span><h1>Haruvi Music<br>${names[4]}</h1>
-    <p>${t('This draft is incomplete and is not in effect. The checks below must be completed against the Android release before publication.',
-    '아직 효력이 없는 미완성 초안입니다. 공개 전에 아래 항목을 Android 출시 버전과 대조해야 합니다.')}</p>
-    <h2>${t('Diary and backups','일기와 백업')}</h2>
-    <p>${t('Haruvi Music supports PIN locking, encrypted local diary storage and encrypted backup and restore.',
-    'Haruvi Music은 PIN 잠금, 암호화된 로컬 일기 저장, 암호화 백업 및 복원을 지원합니다.')}</p>
-    <h2>${t('TODO · Verify before release','TODO · 출시 전 확인 사항')}</h2>
-    <ul>${t([
-      'Check how PINs and keys are handled, where backups go and what remains after deletion or uninstall.',
-      'Review permissions, logs and network traffic for any data collected or shared, including through third-party services.',
-      'Document applicable purposes, recipients, retention periods, transfers and deletion procedures.',
-      'Confirm the operator, privacy contact, user rights process and effective date.'
-    ],[
-      'PIN과 키 처리 방식, 백업 위치, 삭제 및 앱 제거 후 남는 데이터 확인',
-      '권한, 로그, 네트워크 통신 및 외부 서비스 연동을 검토해 수집·공유 여부와 항목 확인',
-      '해당하는 처리 목적, 제공 대상, 보유 기간, 이전 및 파기 절차 명시',
-      '처리 주체, 개인정보 문의처, 이용자 권리 행사 방법과 시행일 확정'
-    ]).map(x=>'<li>'+x+'</li>').join('')}</ul>${link('contact',names[3])}</section>`
+    privacyPage(t, names[4])
   ]
   const descriptions=[intro,intro,t(...apps[0].summary),t('Support information for Hugging Beetle apps.','Hugging Beetle 앱 고객지원 안내'),t('Draft privacy policy for Haruvi Music.','Haruvi Music 개인정보처리방침 초안')]
   pages.forEach((body,i)=>{
