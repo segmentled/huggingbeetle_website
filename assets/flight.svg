@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 440" fill="none">
+ <path fill="#FFE281" d="M457 221C457 333 384 408 268 408C163 408 89 336 89 231C89 119 168 36 277 36C386 36 457 111 457 221Z"/>
+ <path stroke="#161510" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 9" d="M5 350C36 396 125 407 129 361C132 323 74 342 107 381C137 417 198 380 204 340"/>
+ <path fill="#111" id="star" d="M90 74Q92 94 107 96Q92 98 90 118Q88 98 73 96Q88 94 90 74"/>
+ <use href="#star" transform="translate(407 235) scale(.8)"/>
+ <use href="#star" transform="translate(391 307) scale(.45)"/>
+ <path stroke="black" stroke-linecap="round" stroke-width="6" d="M420 82l13-24m6 40 26-17m-18 39 20-3"/>
+</svg>

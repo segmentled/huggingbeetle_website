@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Hugging Beetle</title>
+  <rect width="100" height="100" fill="#000000"/>
+  <g fill="#FFFFFF" transform="translate(-3 -3) scale(1.06)">
+    <g id="half">
+      <path fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"
+        d="M44 23Q43 15 36 12 M31 43Q18 39 18 29 M27 56Q17 53 11 58 M31 70Q19 72 18 82"/>
+      <path d="M47 86 Q47 91 42 89 C16 83 17 40 42 36 Q47 35 47 41Z"/>
+    </g>
+    <use href="#half" transform="translate(100 0) scale(-1 1)"/>
+    <path d="M33 31C36 11 64 11 67 31Q68 35 64 33Q50 28 36 33Q32 35 33 31Z"/>
+  </g>
+</svg>

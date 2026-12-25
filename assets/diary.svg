@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300">
+ <defs>
+  <linearGradient id="paper"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#fff7db"/></linearGradient>
+  <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#ffe481"/><stop offset=".7" stop-color="#ffc23e"/><stop offset=".71" stop-color="#e69823"/></linearGradient>
+  <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="3" dy="10" stdDeviation="9" flood-color="#795410" flood-opacity=".24"/></filter>
+ </defs>
+ <g transform="rotate(-13 184 150)" filter="url(#shadow)">
+  <rect x="99" y="41" width="176" height="225" rx="19" fill="#d69522"/>
+  <rect x="97" y="37" width="176" height="225" rx="19" fill="#eedfbd"/>
+  <rect x="94" y="29" width="176" height="225" rx="19" fill="url(#paper)"/>
+  <path stroke="#f5be45" stroke-width="12" d="M239 29v225"/>
+  <g id="ring"><circle cx="108" cy="59" r="6" fill="#cbb988"/><path stroke="#222" stroke-width="8" stroke-linecap="round" d="M87 59h21"/></g>
+  <use href="#ring" y="33"/><use href="#ring" y="66"/><use href="#ring" y="99"/><use href="#ring" y="132"/><use href="#ring" y="165"/>
+  <path fill="#191919" d="M186 101q0-8 8-6l19 7v16l-15-5v47c0 25-44 32-44 9 0-14 18-22 32-18Z"/>
+ </g>
+ <g transform="translate(356 66) rotate(24)" filter="url(#shadow)">
+  <rect width="25" height="169" rx="6" fill="url(#edge)" transform="translate(25) rotate(90) scale(6.76 .148)"/>
+  <path fill="#ffd056" d="M0 14h25v155H0z"/><path fill="#eaa02a" d="M17 14h8v155h-8z"/>
+  <path fill="#ffeec9" d="M0 169h25l-12.5 32z"/><path fill="#222" d="M8 189h9l-4.5 12zM0 14h25v10H0z"/>
+ </g>
+ <path id="glint" d="M53 78Q55 97 70 99Q55 101 53 120Q51 101 36 99Q51 97 53 78"/>
+ <use href="#glint" transform="translate(292 150) scale(.65)"/>
+</svg>

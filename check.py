@@ -1,0 +1,35 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+with sync_playwright() as api:
+    browser = api.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    page = browser.new_page(reduced_motion='reduce')
+    errors = []
+    page.on('response',lambda r: errors.append(r.url) if r.status>=400 else None)
+    page.on('request',lambda r: errors.append(r.url) if not r.url.startswith('http://127.0.0.1:4173/') else None)
+    for width in [1280,768,390,320]:
+        page.set_viewport_size({'width':width,'height':850})
+        for path in sorted(Path('dist').rglob('*.html')):
+            url='http://127.0.0.1:4173/'+str(path.relative_to('dist'))
+            page.goto(url)
+            page.evaluate("document.fonts.ready")
+            assert page.locator('h1').is_visible()
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,path)
+            assert page.evaluate('[...document.images].every(i=>i.naturalWidth>0)')
+            if width in [1280,390] and path.name=='index.html':
+                page.screenshot(path=f'preview/{path.parent.name}-{width}.png',full_page=True)
+            if width==1280:
+                for link in page.locator('a,link[rel=icon]').evaluate_all('els=>els.map(e=>e.href)'):
+                    assert page.request.get(link).ok,link
+            page.locator('.langs a:not([aria-current])').click()
+            assert page.url.endswith('/'+path.name)
+            assert page.locator('html').get_attribute('lang')==('en' if path.parent.name=='ko' else 'ko')
+        print(width,'passed')
+    assert not errors,errors
+    page.goto("http://127.0.0.1:4173/")
+    page.locator(".button").click()
+    assert page.url.endswith("/apps.html")
+    page.locator("article a").click()
+    assert page.url.endswith("/privacy.html")
+    page.set_content('<body style="margin:0">'+''.join(f'<img width="24" height="24" src="/assets/{name}.svg">' for name in ['logo','logo-transparent','favicon']))
+    page.screenshot(path='preview/icons.png',clip=dict(x=0,y=0,width=72,height=24))
+    browser.close()
