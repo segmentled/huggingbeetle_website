@@ -55,8 +55,7 @@ for(const lang of ['en','ko']){
     ${link('apps',names[2],'button')}</div>${art}</section>`,
     `<section class="inner"><h1>${t('Our apps','앱 소개')}</h1>${cards(true)}</section>`,
     `<section class="inner hero"><div><h1>${names[3]}</h1><h2>${t('Support email','고객지원 이메일')}</h2>
-    <p>${t('The support address will appear here once confirmed.','공식 고객지원 이메일이 확정되면 이곳에 안내하겠습니다.')}</p>
-    <p>TODO · ${t('Confirm and add the support email.','고객지원 이메일 확정 후 추가')}</p></div>${art}</section>`,
+    <p><a href="mailto:support@huggingbeetle.com" style="display:inline-flex;text-decoration:underline">support@huggingbeetle.com</a></p></div>${art}</section>`,
     `<section class="inner policy"><span class="status">${t('Draft · Under review','검토 중인 초안')}</span><h1>Haruvi Music<br>${names[4]}</h1>
     <p>${t('This draft is incomplete and is not in effect. The checks below must be completed against the Android release before publication.',
     '아직 효력이 없는 미완성 초안입니다. 공개 전에 아래 항목을 Android 출시 버전과 대조해야 합니다.')}</p>

@@ -17,9 +17,18 @@ with sync_playwright() as api:
             assert page.evaluate('[...document.images].every(i=>i.naturalWidth>0)')
             if width in [1280,390] and path.name=='index.html':
                 page.screenshot(path=f'preview/{path.parent.name}-{width}.png',full_page=True)
+            if path.name == 'contact.html':
+                email = 'support@huggingbeetle.com'
+                contact = page.get_by_role('link', name=email, exact=True)
+                assert contact.get_attribute('href') == 'mailto:' + email
+                contact.click(trial=True)
+                assert 'TODO' not in page.locator('main').inner_text()
             if width==1280:
                 for link in page.locator('a,link[rel=icon]').evaluate_all('els=>els.map(e=>e.href)'):
-                    assert page.request.get(link).ok,link
+                    if link.startswith('mailto:'):
+                        assert path.name == 'contact.html' and link == 'mailto:' + email
+                    else:
+                        assert page.request.get(link).ok,link
             page.locator('.langs a:not([aria-current])').click()
             assert page.url.endswith('/'+path.name)
             assert page.locator('html').get_attribute('lang')==('en' if path.parent.name=='ko' else 'ko')
