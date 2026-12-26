@@ -73,14 +73,15 @@ ${i===4?'<meta name="robots" content="noindex">':''}
 <link rel="canonical" href="${domain+dir+path}">
 <link rel="alternate" hreflang="en" href="${domain+path}">
 <link rel="alternate" hreflang="ko" href="${domain}ko/${path}">
+<link rel="alternate" hreflang="x-default" href="${domain+path}">
 <link rel="icon" type="image/svg+xml" href="${root}assets/favicon.svg">
 <link rel="stylesheet" href="${root}assets/site.css"></head>
 <body><a class="skip" href="#main">${t('Skip to content','본문 바로가기')}</a>
-<header><div class="wrap row">${brand}<nav>${nav([0,1,2,3])}</nav>
+<header><div class="wrap row">${brand}<nav aria-label="${t('Main navigation','주 메뉴')}">${nav([0,1,2,3])}</nav>
 <div class="langs"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8.5"/><ellipse cx="10" cy="10" rx="3.6" ry="8.5"/><path d="M2 10h16"/></svg>
 <a lang="en" aria-label="English" href="${root+file}" ${ko?'':'aria-current="true"'}>EN</a>
 <a lang="ko" aria-label="한국어" href="${root}ko/${file}" ${ko?'aria-current="true"':''}>KO</a></div></div></header>
-<main id="main" class="wrap">${body}</main>
+<main id="main" tabindex="-1" class="wrap">${body}</main>
 <footer><div class="wrap row">${brand}<div>${nav([1,2,4,3])}</div></div></footer></body></html>`)
   })
 }

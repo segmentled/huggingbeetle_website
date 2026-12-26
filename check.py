@@ -12,7 +12,21 @@ with sync_playwright() as api:
             url='http://127.0.0.1:4173/'+str(path.relative_to('dist'))
             page.goto(url)
             page.evaluate("document.fonts.ready")
+            assert page.locator('h1').count() == 1
             assert page.locator('h1').is_visible()
+            relative = path.relative_to('dist').as_posix().replace('index.html', '')
+            origin = 'https://huggingbeetle.com/'
+            assert page.locator('link[rel=canonical]').get_attribute('href') == origin + relative
+            for locale, prefix in [('ko', 'ko/'), ('en', ''), ('x-default', '')]:
+                alternate = page.locator(f'link[hreflang="{locale}"]')
+                assert alternate.get_attribute('href') == origin + prefix + relative.removeprefix('ko/')
+            assert page.locator('meta[name=description]').get_attribute('content').strip()
+            assert page.locator('img:not([alt])').count() == 0
+            page.keyboard.press('Tab')
+            assert page.locator('.skip').evaluate('el => el === document.activeElement')
+            page.keyboard.press('Enter')
+            page.wait_for_function("document.activeElement.id === 'main'", timeout=3000)
+            page.evaluate('window.scrollTo(0, 0)')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,path)
             assert page.evaluate('[...document.images].every(i=>i.naturalWidth>0)')
             if width in [1280,390] and path.name=='index.html':
@@ -29,7 +43,9 @@ with sync_playwright() as api:
                 terms = (['시행 전', '사업자등록 후 확정 예정', '공개 시 확정 예정', '문의 처리 완료 후 최대 1년']
                          if ko else ['Not in effect', 'Pending business registration', 'To be set at publication',
                                      'up to one year after we resolve it'])
-                for phrase in terms + ['AES-256-GCM', 'Google Drive', 'ImprovMX', 'Gmail']:
+                terms += (['외부 브라우저', '대상 연령과 아동', '테마와 자동 잠금 설정'] if ko
+                          else ['external browser', 'children’s privacy', 'theme and auto-lock'])
+                for phrase in terms + ['Android WebView', 'AES-256-GCM', 'Google Drive', 'ImprovMX', 'Gmail']:
                     assert phrase in policy, (path, phrase)
                 assert page.locator('meta[name="robots"]').get_attribute('content') == 'noindex'
             if path.name == 'apps.html':

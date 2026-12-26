@@ -19,3 +19,9 @@ Edit the apps list in build.mjs for new app cards. Keep artwork in assets/.
 ## GitHub Pages
 
 After approval, put the sources on main, choose GitHub Actions for Pages and manually run Publish website from main. Pushes do not deploy. Only dist is uploaded. Relative links work at the repository subpath and at a domain root. Canonical and language metadata target https://huggingbeetle.com/ in anticipation of domain setup. If publishing at another URL, adjust domain in build.mjs first. Domain verification, DNS and HTTPS are separate settings.
+
+## Publication review record (do not publish these placeholders)
+
+- Confirm [확정된 법적 사업자명], [사업장 주소], [사업자등록번호 — 필요한 경우], [개인정보 보호 문의처] and [시행일] privately. Only approved disclosures belong in public pages. Never store verification documents in Git.
+- Resolve the age groups, children’s privacy safeguards and support process. Replace the review paragraph in both languages after approval. Verify hosting logs, browser requests and any applicable retention notices.
+- After authorization, verify domain control in Search Console using the relevant account and associate the organization website in Play Console if requested. Do not commit DNS verification credentials. Check HTTPS, redirects, canonical URLs and both policy paths while signed out.
